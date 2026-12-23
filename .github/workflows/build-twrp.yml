@@ -16,4 +16,40 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y bc bison build-essential ccache curl flex g++-multilib gcc-multilib git git-lfs gnupg gperf lib32ncurses5-dev lib32z1-dev libelf-dev liblz4-tool libncurses5 libncurses5-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools xsltproc zip zlib1g-dev openjdk-11-jdk python3
-          mk
+          mkdir -p ~/bin
+          curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o ~/bin/repo
+          chmod +x ~/bin/repo
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          git config --global user.name builder
+          git config --global user.email builder@example.com
+          git config --global color.ui false
+      - name: Sync TWRP 12.1 source
+        run: |
+          mkdir -p ~/twrp && cd ~/twrp
+          repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
+          repo sync -c -j4 --force-sync --no-clone-bundle --no-tags
+          df -h /
+      - name: Check out device tree
+        uses: actions/checkout@v4
+        with:
+          path: tree
+      - name: Build boot image
+        run: |
+          mkdir -p ~/twrp/device/onn
+          unzip -q tree/twrp_onn7_2025_tree.zip -d unz
+          mv unz/twrp_onn7_2025 ~/twrp/device/onn/mid7021_mq
+          cd ~/twrp
+          export ALLOW_MISSING_DEPENDENCIES=true
+          source build/envsetup.sh
+          lunch twrp_mid7021_mq-eng
+          mka bootimage
+      - name: Collect output
+        run: |
+          mkdir -p out
+          cp ~/twrp/out/target/product/mid7021_mq/boot.img out/twrp_UNMERGED_do_not_flash.img
+          cp ~/twrp/device/onn/mid7021_mq/tools/merge_stock_boot.py out/
+          cd out && sha256sum * > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: twrp-mid7021_mq
+          path: out
