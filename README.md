@@ -4,6 +4,7 @@ TWRP for the onn 7" 2025 (100135924).
 ONLY for firmware val20250717 with an unlocked bootloader. Tested on one tablet. Flash at your own risk.
 
 Working: display, touch, ADB, microSD, zip installs, system partitions (read-only), Magisk
+
 Not working: /data (still encrypted)
 Not tested: fastbootd, slot switching, restoring backups
 
