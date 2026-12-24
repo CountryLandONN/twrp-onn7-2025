@@ -1,1 +1,23 @@
 # twrp-onn7-2025
+TWRP for the onn 7" 2025 (100135924).
+
+ONLY for firmware val20250717 with an unlocked bootloader. Tested on one tablet. Flash at your own risk.
+
+Working: display, touch, ADB, microSD, zip installs, system partitions (read-only), Magisk
+Not working: /data (still encrypted)
+Not tested: fastbootd, slot switching, restoring backups
+
+Back up your own boot image first. Recovery is inside boot on this tablet, so that backup is your way back.
+
+Install (use boot_b if that's your active slot):
+fastboot flash boot_a twrp_onn7_2025_v2.img
+fastboot reboot recovery
+
+This removes root. To get it back, patch this image in the Magisk app and flash that.
+
+Credits:
+- Travisholt92 for the original device tree: https://github.com/Travisholt92/twrp_device_onn_mid7021_mq
+- TeamWin for TWRP
+- Made with help from AI (Claude)
+
+SHA256: 05bf3874571a99affeb3dcf47278fab9059700ecdbaa2393eef1dd707e2c7e37
