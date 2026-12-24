@@ -12,6 +12,7 @@ Back up your own boot image first. Recovery is inside boot on this tablet, so th
 
 Install (use boot_b if that's your active slot):
 fastboot flash boot_a twrp_onn7_2025_v2.img
+
 fastboot reboot recovery
 
 This removes root. To get it back, patch this image in the Magisk app and flash that.
