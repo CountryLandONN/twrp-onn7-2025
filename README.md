@@ -1,5 +1,5 @@
 # twrp-onn7-2025
-TWRP for the onn 7" 2025 (100135924).
+TWRP for the onn 7" 2024 (2025 variant) (100135924).
 
 ONLY for firmware val20250717 with an unlocked bootloader. Tested on one tablet. Flash at your own risk.
 
