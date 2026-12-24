@@ -11,6 +11,7 @@ Not tested: fastbootd, slot switching, restoring backups
 Back up your own boot image first. Recovery is inside boot on this tablet, so that backup is your way back.
 
 Install (use boot_b if that's your active slot):
+
 fastboot flash boot_a twrp_onn7_2025_v2.img
 
 fastboot reboot recovery
