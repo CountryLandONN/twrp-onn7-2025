@@ -23,11 +23,10 @@ fastboot reboot recovery
 
 If you are rooted, this removes root. To get it back, patch this image in the Magisk app and flash that, or flash your previous boot image to remove TWRP.
 
-The device tree is Apache 2.0.
+## License
+The device tree is Apache 2.0. TWRP is GPLv3, built from the twrp-12.1 source: https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp. The kernel is the unmodified stock onn kernel (GPLv2).
 
-TWRP is GPLv3, built from the twrp-12.1 source: https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp. The kernel is the unmodified stock onn kernel (GPLv2).
-
-Credits:
+## Credits
 - Travisholt92 for the original device tree: https://github.com/Travisholt92/twrp_device_onn_mid7021_mq
 - TeamWin for TWRP
 - Made with help from AI (Claude)
