@@ -23,9 +23,7 @@ fastboot reboot recovery
 
 If you are rooted, this removes root. To get it back, patch this image in the Magisk app and flash that, or flash your previous boot image to remove TWRP.
 
-## License
-
-Ecompat's code is Apache 2.0. The Noto fonts are under the SIL Open Font License 1.1.
+The device tree is Apache 2.0. TWRP is GPLv3, built from the twrp-12.1 source: https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp. The kernel is the unmodified stock onn kernel (GPLv2).
 
 Credits:
 - Travisholt92 for the original device tree: https://github.com/Travisholt92/twrp_device_onn_mid7021_mq
