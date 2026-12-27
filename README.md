@@ -19,6 +19,10 @@ fastboot reboot recovery
 
 If you are rooted, this removes root. To get it back, patch this image in the Magisk app and flash that, or flash your previous boot image to remove TWRP.
 
+Only flash your active slot. Never flash both slots. A bad image on both can leave you with no way to recover.
+
+Make sure you can get into the bootloader with the buttons before you flash.
+
 Credits:
 - Travisholt92 for the original device tree: https://github.com/Travisholt92/twrp_device_onn_mid7021_mq
 - TeamWin for TWRP
