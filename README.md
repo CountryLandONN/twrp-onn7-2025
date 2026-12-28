@@ -32,3 +32,5 @@ The device tree is Apache 2.0. TWRP is GPLv3, built from the twrp-12.1 source: h
 - Made with help from AI (Claude)
 
 SHA256: 05bf3874571a99affeb3dcf47278fab9059700ecdbaa2393eef1dd707e2c7e37
+
+![TWRP main menu](Screenshot_2026-12-27-03-22-24.png)
