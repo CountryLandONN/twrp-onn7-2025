@@ -3,6 +3,8 @@ TWRP for the onn 7" 2024 (2025 variant) (100135924).
 
 ONLY for firmware val20250717 with an unlocked bootloader. Tested on one tablet. Flash at your own risk.
 
+Questions or feedback? Here's the [XDA thread](https://xdaforums.com/t/recovery-unofficial-beta-twrp-3-7-1-for-onn-7-2024-2025-variant-100135924.4815189/).
+
 Working: display, touch, ADB, microSD, zip installs, system partitions (read-only), Magisk
 
 Not working: /data (still encrypted)
